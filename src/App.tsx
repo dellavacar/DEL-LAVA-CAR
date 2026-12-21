@@ -132,8 +132,7 @@ function App() {
       return
     }
 
-    const whatsappWindow = window.open('about:blank', '_blank')
-
+  
     try {
       const profileUpdate = await supabase
         .from('profiles')
@@ -211,13 +210,8 @@ function App() {
 
       const whatsappUrl = `https://wa.me/${number}?${new URLSearchParams({ text: message })}`
 
-      if (whatsappWindow) {
-        whatsappWindow.location.href = whatsappUrl
-      } else {
-        window.location.href = whatsappUrl
-      }
+      window.location.href = whatsappUrl
     } catch (error) {
-      whatsappWindow?.close()
       console.error('Erro ao salvar o agendamento:', error)
 
       const errorCode = (error as { code?: string })?.code
