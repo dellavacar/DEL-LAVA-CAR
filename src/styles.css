@@ -131,4 +131,4 @@
 @keyframes cinematicLogo{0%,58%{opacity:0;transform:translateY(18px) scale(.94)}72%,91%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:scale(1.03)}}
 @keyframes cinematicLine{to{width:190px}}
 @keyframes cinematicRipple{0%{transform:scale(.2);opacity:.55}100%{transform:scale(7);opacity:0}}
-@media(prefers-reduced-motion:reduce){.cinematic-intro *{animation-duration:.01ms!important;animation-delay:0ms!important}}
+
