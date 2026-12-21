@@ -97,3 +97,38 @@
   .admin-service-actions{gap:5px}
   .admin-service-actions button{width:34px;height:34px}
 }
+
+
+/* INTRO CINEMATOGRAFICA DEL LAVA CAR */
+.cinematic-intro{position:fixed;inset:0;z-index:999;background:radial-gradient(ellipse at 50% 55%,#14232c 0%,#080d12 53%,#030507 100%);display:grid;place-items:center;overflow:hidden;color:#d9faff;animation:cinematicFadeIn .9s ease both}
+.cinematic-intro:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.8));pointer-events:none}
+.cinematic-glow{position:absolute;width:55vw;height:55vw;border-radius:50%;filter:blur(85px);opacity:0}
+.cinematic-glow-blue{background:#087eaa;left:-20%;top:15%;animation:blueGlow 7.8s ease both}
+.cinematic-glow-gold{background:#9a6b24;right:-25%;bottom:0;animation:goldGlow 7.8s ease both}
+.cinematic-particles{position:absolute;inset:0;background-image:radial-gradient(#a9f4ff 1px,transparent 1.5px),radial-gradient(#d9b66d 1px,transparent 1.5px);background-size:97px 113px,151px 137px;background-position:0 0,40px 60px;opacity:0;animation:particleReveal 7.8s ease both}
+.intro-scene{position:absolute;width:min(88vw,650px);opacity:0;filter:drop-shadow(0 0 24px rgba(85,214,232,.45));color:#b9f5ff}
+.intro-scene svg{width:100%;height:auto;overflow:visible}
+.intro-car{animation:carReveal 7.8s ease both}
+.intro-moto{width:min(72vw,510px);color:#e6c681;filter:drop-shadow(0 0 25px rgba(217,182,109,.45));animation:motoReveal 7.8s ease both}
+.vehicle-light{position:absolute;left:8%;right:8%;bottom:12%;height:3px;background:linear-gradient(90deg,transparent,#62eaff,#d9b66d,transparent);filter:blur(5px);opacity:0}
+.intro-water-rings{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.intro-water-rings i{position:absolute;width:100px;height:100px;border:1px solid rgba(126,224,241,.3);border-radius:50%;animation:cinematicRipple 3s ease-out infinite}
+.intro-water-rings i:nth-child(2){animation-delay:.8s}
+.intro-water-rings i:nth-child(3){animation-delay:1.6s}
+.cinematic-brand{position:absolute;z-index:3;text-align:center;opacity:0;transform:translateY(18px) scale(.94);animation:cinematicLogo 7.8s ease both}
+.cinematic-mark{width:72px;height:72px;border:1px solid rgba(85,214,232,.65);color:#59d9e8;border-radius:22px;display:grid;place-items:center;margin:0 auto 22px;background:rgba(85,214,232,.07);box-shadow:0 0 45px rgba(85,214,232,.2)}
+.cinematic-brand .eyebrow{margin-bottom:12px}
+.cinematic-brand h1{font:800 clamp(35px,8vw,59px)/1.1 Manrope;letter-spacing:4px;margin:0;color:#f5f8fa}
+.cinematic-brand h1 span{color:#59d9e8}
+.cinematic-line{height:2px;width:0;margin:20px auto;background:linear-gradient(90deg,transparent,#59d9e8,#d9b66d,transparent);animation:cinematicLine 1s 5.8s ease forwards}
+.cinematic-brand>p:last-child{font-size:9px;letter-spacing:2px;color:#a9b9c2}
+@keyframes cinematicFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes blueGlow{0%,100%{opacity:0}20%,65%{opacity:.22}}
+@keyframes goldGlow{0%,100%{opacity:0}35%,70%{opacity:.16}}
+@keyframes particleReveal{0%,15%{opacity:0}35%,70%{opacity:.45}100%{opacity:0}}
+@keyframes carReveal{0%,8%{opacity:0;transform:translateX(-55px) scale(.9)}18%,38%{opacity:1;transform:translateX(0) scale(1)}48%,100%{opacity:0;transform:translateX(35px) scale(1.04)}}
+@keyframes motoReveal{0%,34%{opacity:0;transform:translateX(55px) scale(.88)}45%,62%{opacity:1;transform:translateX(0) scale(1)}72%,100%{opacity:0;transform:translateY(-20px) scale(1.04)}}
+@keyframes cinematicLogo{0%,58%{opacity:0;transform:translateY(18px) scale(.94)}72%,91%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:scale(1.03)}}
+@keyframes cinematicLine{to{width:190px}}
+@keyframes cinematicRipple{0%{transform:scale(.2);opacity:.55}100%{transform:scale(7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cinematic-intro *{animation-duration:.01ms!important;animation-delay:0ms!important}}
