@@ -71,7 +71,7 @@ function Intro({ onFinish }: { onFinish: () => void }) {
 }
 
 function App() {
-  const [intro, setIntro] = useState(true)
+  const [intro, setIntro] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [vehicle, setVehicle] = useState<VehicleKind>('carro')
   const [bookingOpen, setBookingOpen] = useState(false)
