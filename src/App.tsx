@@ -133,6 +133,8 @@ function App() {
     }
 
   
+    let bookingStep = 'Atualização do perfil'
+
     try {
       const profileUpdate = await supabase
         .from('profiles')
@@ -144,6 +146,7 @@ function App() {
 
       if (profileUpdate.error) throw profileUpdate.error
 
+      bookingStep = 'Consulta do veículo existente'
       const { data: existingVehicle, error: searchError } = await supabase
         .from('vehicles')
         .select('id')
@@ -159,6 +162,7 @@ function App() {
       if (existingVehicle) {
         vehicleId = existingVehicle.id
       } else {
+        bookingStep = 'Cadastro do veículo'
         const { data: newVehicle, error: insertError } = await supabase
           .from('vehicles')
           .insert({
@@ -175,6 +179,7 @@ function App() {
         vehicleId = newVehicle.id
       }
 
+      bookingStep = 'Consulta do serviço'
       const { data: matchingService, error: serviceError } = await supabase
         .from('services')
         .select('id')
@@ -183,6 +188,7 @@ function App() {
 
       if (serviceError) throw serviceError
 
+      bookingStep = 'Registro do agendamento'
       const { error: appointmentError } = await supabase
         .from('appointments')
         .insert({
@@ -212,14 +218,15 @@ function App() {
 
       window.location.href = whatsappUrl
     } catch (error) {
-      console.error('Erro ao salvar o agendamento:', error)
+      console.error('Erro ao salvar o agendamento:', bookingStep, error)
 
+      const details = error instanceof Error ? error.message : JSON.stringify(error)
       const errorCode = (error as { code?: string })?.code
 
       if (errorCode === '23505') {
         alert('Esse horário acabou de ser reservado. Escolha outro horário, por favor.')
       } else {
-        alert('Não foi possível registrar o agendamento. Verifique sua conexão e tente novamente.')
+        alert(`Falha na etapa: ${bookingStep}\nDetalhes: ${details}`)
       }
     }
   }
