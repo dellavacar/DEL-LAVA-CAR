@@ -16,62 +16,7 @@ const services = [
   { name: 'Cuidados especiais', detail: 'Serviços adicionais sob consulta', price: 'Consultar', icon: ShieldCheck },
 ]
 
-function Intro({ onFinish }: { onFinish: () => void }) {
-  useEffect(() => {
-    const timer = window.setTimeout(onFinish, 7800)
-    return () => window.clearTimeout(timer)
-  }, [onFinish])
-
-  return (
-    <div className="cinematic-intro">
-      <div className="cinematic-glow cinematic-glow-blue" />
-      <div className="cinematic-glow cinematic-glow-gold" />
-      <div className="cinematic-particles" />
-
-      <div className="intro-scene intro-car">
-        <svg viewBox="0 0 620 230" role="img" aria-label="Silhueta de carro">
-          <path d="M65 151 L91 112 Q103 96 139 91 L207 53 Q225 43 251 43 L397 43 Q425 43 445 66 L495 112 L539 127 Q558 135 558 157 L558 174 L48 174 L48 160 Q48 151 65 151Z" fill="currentColor"/>
-          <path d="M220 57 L250 57 L250 99 L145 99 L205 62 Q211 58 220 57Z" fill="#101820"/>
-          <path d="M266 57 L393 57 Q412 57 426 75 L444 99 L266 99Z" fill="#101820"/>
-          <path d="M48 143 L558 143" stroke="#a9f4ff" strokeWidth="2" opacity=".55"/>
-          <circle cx="157" cy="171" r="30" fill="#080d12"/>
-          <circle cx="157" cy="171" r="25" fill="#080d12" stroke="currentColor" strokeWidth="8"/>
-          <circle cx="157" cy="171" r="8" fill="#9beaf3"/>
-          <circle cx="453" cy="171" r="25" fill="#080d12" stroke="currentColor" strokeWidth="8"/>
-          <circle cx="453" cy="171" r="8" fill="#9beaf3"/>
-          <path d="M69 132 L102 132 M510 132 L548 143" stroke="#d9b66d" strokeWidth="5" strokeLinecap="round"/>
-        </svg>
-        <span className="vehicle-light" />
-      </div>
-
-      <div className="intro-scene intro-moto">
-        <svg viewBox="0 0 520 260" role="img" aria-label="Silhueta de motocicleta">
-          <circle cx="125" cy="188" r="48" fill="none" stroke="currentColor" strokeWidth="12"/>
-          <circle cx="397" cy="188" r="48" fill="none" stroke="currentColor" strokeWidth="12"/>
-          <path d="M125 188 L196 111 L270 188 L205 188 L170 145 L125 188 M196 111 L285 111 L335 188 L270 188 M285 111 L325 79 L365 79 M335 188 L397 188" fill="none" stroke="currentColor" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d="M185 105 Q218 75 265 89 L300 112 L255 126 L195 126Z" fill="currentColor"/>
-          <path d="M315 78 L350 66 L373 77" fill="none" stroke="currentColor" strokeWidth="10" strokeLinecap="round"/>
-          <path d="M365 79 L397 188" stroke="currentColor" strokeWidth="9"/>
-          <path d="M340 130 L375 130" stroke="#d9b66d" strokeWidth="5" strokeLinecap="round"/>
-        </svg>
-        <span className="vehicle-light" />
-      </div>
-
-      <div className="intro-water-rings"><i /><i /><i /></div>
-
-      <div className="cinematic-brand">
-        <div className="cinematic-mark"><Droplets size={34} /></div>
-        <p className="eyebrow">CUIDADO QUE SE VÊ</p>
-        <h1>DEL <span>LAVA CAR</span></h1>
-        <div className="cinematic-line" />
-        <p>CARROS E MOTOS • BRILHO EM CADA DETALHE</p>
-      </div>
-    </div>
-  )
-}
-
 function App() {
-  const [intro, setIntro] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [vehicle, setVehicle] = useState<VehicleKind>('carro')
   const [bookingOpen, setBookingOpen] = useState(false)
@@ -284,7 +229,7 @@ function App() {
       }
     }
   }
-  if (intro) return <Intro onFinish={() => setIntro(false)} />
+
   if (adminOpen && isAdmin) return <AdminPanel onClose={() => setAdminOpen(false)} />
 
   return (
